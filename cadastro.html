@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luppa - Cadastro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f2f7; /* Azul claro muito suave */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            color: #FF8C00; /* Laranja */
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #87CEFA; /* Azul claro */
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #FF8C00; /* Laranja */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #e67e00; /* Laranja mais escuro */
+        }
+        a {
+            color: #87CEFA; /* Azul claro */
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Junte-se a nós!</h1>
+        <h2>Cadastro</h2>
+        <form id="registerForm">
+            <div class="input-group">
+                <label for="nameRegister">Nome Completo:</label>
+                <input type="text" id="nameRegister" name="nameRegister" required>
+            </div>
+            <div class="input-group">
+                <label for="emailRegister">E-mail:</label>
+                <input type="email" id="emailRegister" name="emailRegister" required>
+            </div>
+            <div class="input-group">
+                <label for="passwordRegister">Senha:</label>
+                <input type="password" id="passwordRegister" name="passwordRegister" required>
+            </div>
+            <div class="input-group">
+                <label for="confirmPasswordRegister">Confirmar Senha:</label>
+                <input type="password" id="confirmPasswordRegister" name="confirmPasswordRegister" required>
+            </div>
+            <button type="submit">Cadastrar</button>
+        </form>
+        <p>Já tem uma conta? <a href="login.html">Faça login aqui</a></p>
+    </div>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("nameRegister").value;
+            const email = document.getElementById("emailRegister").value;
+            const password = document.getElementById("passwordRegister").value;
+            const confirmPassword = document.getElementById("confirmPasswordRegister").value;
+
+            if (!name || !email || !password || !confirmPassword) {
+                alert("Por favor, preencha todos os campos.");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert("As senhas não coincidem.");
+                return;
+            }
+
+            console.log("Cadastro efetuado com sucesso!");
+            console.log("Nome:", name);
+            console.log("Email:", email);
+            console.log("Senha:", password);
+            alert("Cadastro efetuado com sucesso! Você será redirecionado para a página de Login.");
+            window.location.href = 'login.html'; // Redireciona para login.html
+            // Aqui você pode adicionar a lógica para enviar os dados para um servidor
+        });
+    </script>
+</body>
+</html>

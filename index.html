@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luppa - Petshop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #e0f2f7; /* Azul claro muito suave */
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: #87CEFA; /* Azul claro */
+      color: #FF8C00; /* Laranja */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 30px;
+      height: 70px;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      flex: 1;
+      user-select: none;
+      letter-spacing: 2px;
+    }
+    .top-right-buttons {
+      display: flex;
+      gap: 15px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .top-right-buttons button {
+      background-color: #FF8C00; /* Laranja */
+      border: none;
+      color: #4d82bc;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .top-right-buttons button:hover {
+      background-color: #e67e00; /* Laranja mais escuro */
+    }
+    header > .logo {
+      order: 2;
+    }
+    .top-right-buttons {
+      order: 3;
+    }
+    .top-left-space {
+      flex: 1;
+      order: 1;
+    }
+    .search-bar {
+      margin: 20px auto;
+      max-width: 600px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar input[type="search"] {
+      width: 100%;
+      padding: 10px 15px;
+      border: 2px solid #87CEFA; /* Azul claro */
+      border-radius: 25px 0 0 25px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-bar button {
+      background-color: #87CEFA; /* Azul claro */
+      border: 2px solid #87CEFA; /* Azul claro */
+      border-left: none;
+      border-radius: 0 25px 25px 0;
+      padding: 10px 20px;
+      cursor: pointer;
+      color: #FF8C00; /* Laranja */
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .search-bar button:hover {
+      background-color: #6a9bd8; /* Um tom de azul mais escuro para contraste */
+      border-color: #6a9bd8; /* Um tom de azul mais escuro para contraste */
+    }
+    .carousel {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgb(0 0 0 / 0.2);
+    }
+
+    .carousel img {
+      width: 1000px;
+      height: 400px;
+      object-fit: cover;
+      display: none;
+    }
+
+    .carousel img.active {
+      display: block;
+    }
+    .carousel-controls {
+      position: absolute;
+      width: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    .carousel-controls button {
+      background-color: rgba(135, 206, 250, 0.7); /* Azul claro com transparência */
+      border: none;
+      color: #FF8C00; /* Laranja */
+      font-size: 2rem;
+      cursor: pointer;
+      pointer-events: all;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    .carousel-controls button:hover {
+      background-color: rgba(135, 206, 250, 0.9); /* Azul claro com transparência */
+    }
+    footer {
+      background-color: #87CEFA; /* Azul claro */
+      color: #FF8C00; /* Laranja */
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-around;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .info-container {
+      background-color: #fefefe; /* Um tom de azul mais escuro para contraste */
+      border-radius: 12px;
+      padding: 20px 25px;
+      flex: 1 1 250px;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.2);
+      user-select: none;
+      min-width: 250px;
+      max-width: 320px;
+    }
+
+    .info-container h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .info-container p {
+      font-size: 1rem;
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+    @media (max-width: 900px) {
+      .top-right-buttons {
+        flex: 1 1 100%;
+        justify-content: center;
+        margin-top: 10px;
+        order: 3;
+      }
+      header {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 15px 20px;
+      }
+      .logo {
+        flex-basis: 100%;
+        order: 2;
+        margin-bottom: 10px;
+      }
+      .top-left-space {
+        display: none;
+      }
+      footer {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    .product-card button.add-to-cart:hover {
+      background-color: #87CEFA;
+    }
+    .product-card button.add-to-cart {
+      background-color: #87CEFA;
+      color: #FF8C00;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-transform: uppercase;
+      width: 100%;
+    }
+    .product-card p.price {
+      color: #FF8C00;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      user-select: none;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.1);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgb(0 0 0 / 0.15);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+
+    .product-card h3 {
+      color: #87CEFA;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+      text-align: center;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-left-space"></div>
+    <div class="logo">Luppa</div>
+    <div class="top-right-buttons">
+      <a href="login.html"><button>Login</button></a>
+      <a href="cadastro.html"><button>Cadastro</button></a>
+    </div>
+  </header>
+
+  <section class="search-bar">
+    <input type="search" placeholder="Pesquise por produtos, raças, brinquedos..." />
+    <button>Buscar</button>
+  </section>
+
+  <section class="carousel">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu27uamUcZ45gMbqwNm-rBT8dA3cwq2ntuDg&s" alt="Pet 1" class="active" >
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCC3ZuH3joPNLY_KoDWWuQsJ6yBLybeA_9FQ&s" alt="Pet 2" >
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXNHQhdRdcHi2we77jIGx0OYyACv09AFAXFQ&s" alt="Pet 3" >
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTymI0PrFNYJ4U6Dqi60EP30ZOaa06_15_ITg&s" alt="Pet 4">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_E0Mo3e-Q2xpGb-oyZvw2UimXwNg2cHlalQ&s" alt="Pet 5">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvGvbbjDNXYzDeXYLs-ux4TNKkJLtq54gWfQ&s" alt="Pet 6">
+
+    <div class="carousel-controls">
+      <button id="prev">&#10094;</button>
+      <button id="next">&#10095;</button>
+    </div>
+  </section>
+
+  <footer>
+  <div class="info-container">
+    <h2>Insira sua localização</h2>
+    <p>Prazos e entregas</p>
+  </div>
+  <div class="info-container">
+    <h2>Meios de pagamento</h2>
+    <p>Pague em cartão ou pix</p>
+  </div>
+  <div class="info-container">
+    <h2>Em alta</h2>
+    <p>Coleiras, brinquedos e muito mais</p>
+  </div>
+</footer>
+
+<br><br>
+
+<div>
+  <div class="products-grid">
+    <article class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvTYywLNHE6KIckHEPL6oQkDveAhicqP-awA&s" alt="Coleira vermelha" />
+      <h3>Coleira Vermelha</h3>
+      <p class="price">R$ 49,90</p>
+      <button class="add-to-cart">Adicionar ao carrinho</button>
+    </article>
+
+    <article class="product-card">
+      <img src="https://blog-static.petlove.com.br/wp-content/uploads/2021/07/mordedor-filhote-petlove.jpg" alt="Brinquedo para cachorro" />
+      <h3>Brinquedo Mordedor</h3>
+      <p class="price">R$ 29,90</p>
+      <button class="add-to-cart">Adicionar ao carrinho</button>
+    </article>
+
+    <article class="product-card">
+      <img src="data:image/jpeg;base64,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" alt="Ração para gato" />
+      <h3>Ração Premium para Gatos</h3>
+      <p class="price">R$ 89,90</p>
+      <button class="add-to-cart">Adicionar ao carrinho</button>
+    </article>
+    </div>
+<!---------------------------------------------------------------------------------------------------------------->
+    <div class="products-grid">
+    <article class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDf4Lfgj5FGtgAigPuzjwpfCYNg1_vJ74smg&s" />
+      <h3>Caminha Confortável</h3>
+      <p class="price">R$ 129,90</p>
+      <button class="add-to-cart">Adicionar ao carrinho</button>
+    </article>
+
+    <article class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPtoExzXMZaL07xZRXz9nZjq-vH_fJyE8heA&s" alt="Petiscos para cachorro" />
+      <h3>Petiscos Naturais</h3>
+      <p class="price">R$ 19,90</p>
+      <button class="add-to-cart">Adicionar ao carrinho</button>
+    </article>
+
+    <article class="product-card">
+      <img src="https://m.media-amazon.com/images/I/61F54QgHKAL.jpg" alt="Arranhador para gatos" />
+      <h3>Arranhador para Gatos</h3>
+      <p class="price">R$ 59,90</p>
+      <button class="add-to-cart">Adicionar ao carrinho</button>
+    </article>
+  </div>
+</div>
+
+<footer>
+  <p>Luppa&copy | Todos os direitos reservados | 2025</p>
+</footer>
+  <script>
+    const images = document.querySelectorAll('.carousel img');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    let currentIndex = 0;
+
+    function showImage(index) {
+      images.forEach((img, i) => {
+        img.classList.toggle('active', i === index);
+      });
+    }
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(currentIndex);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    });
+  </script>
+
+</body>
+</html>
